@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GG-delity | ISAs, Shares, Funds &amp; Pensions (SIPPs)</title>
+  <meta name="description" content="GG-delity — a demo investment platform for showcasing the Amplitude Unified SDK." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%92%B7</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Amplitude Unified SDK (CDN) -->
+  <script src="https://cdn.amplitude.com/script/b8946f275e741504ba2209c38b52b7dd.js"></script>
+  <script>
+    window.amplitude.init('b8946f275e741504ba2209c38b52b7dd', {
+      fetchRemoteConfig: true,           // remote SDK config from Amplitude
+      autocapture: {
+        attribution: true,               // UTM / referrer attribution events
+        pageViews: true,                 // SPA route changes + initial load
+        sessions: false,                 // Session start / end events
+        formInteractions: false,         // Form starts + submits
+        fileDownloads: false,            // Downloads of common file types
+        elementInteractions: false,      // Click + change on instrumented els
+        frustrationInteractions: true,   // Rage clicks, dead clicks
+        pageUrlEnrichment: true,         // Adds path / search to event props
+        networkTracking: true,           // XHR + fetch request events
+        webVitals: true                  // CWV (LCP, INP, CLS) on page hide
+      }
+    });
+  </script>
+</head>
+<body>
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="utility-bar">
+      <div class="container utility-inner">
+        <button class="utility-dropdown" data-track-nav="persona-switcher">Personal Investing <span class="caret">&#9662;</span></button>
+        <div class="utility-right" id="utilityRight">
+          <a href="/help" data-route="help">Help &amp; support</a>
+          <a href="/register" data-route="register">Register</a>
+          <a href="/login" data-route="login" data-track-event="Login Clicked">Log in</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-nav">
+      <div class="container nav-inner">
+        <a class="brand" href="/" data-route="home" aria-label="GG-delity home">
+          <span class="brand-mark">GG</span>
+          <span class="brand-word">GG-delity<small>INTERNATIONAL</small></span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Main navigation">
+          <a href="/isa" data-route="isa">Investment accounts</a>
+          <a href="/advice" data-route="advice">Financial advice &amp; support</a>
+          <a href="/funds" data-route="funds">Funds</a>
+          <a href="/shares" data-route="shares">Shares</a>
+          <a href="/pensions" data-route="pensions">Pensions &amp; retirement</a>
+          <a href="/insights" data-route="insights">Markets &amp; insights</a>
+        </nav>
+
+        <div class="nav-actions">
+          <form class="nav-search" id="navSearchForm" role="search">
+            <input type="search" id="navSearchInput" placeholder="Search funds &amp; shares..." aria-label="Search" />
+            <button type="submit" aria-label="Submit search">&#128269;</button>
+          </form>
+          <a class="btn btn-primary" href="/open" data-route="open">Open an account</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ APP VIEWS ============ -->
+  <main id="app"><!-- views injected by app.js --></main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Investment accounts</h4>
+        <a href="/isa" data-route="isa">Stocks and Shares ISA</a>
+        <a href="/pensions" data-route="pensions">Self-Invested Personal Pension (SIPP)</a>
+        <a href="/isa" data-route="isa">Investment Account</a>
+        <a href="/isa" data-route="isa">Junior ISA</a>
+      </div>
+      <div>
+        <h4>Funds &amp; shares</h4>
+        <a href="/funds" data-route="funds">Funds</a>
+        <a href="/shares" data-route="shares">Shares</a>
+        <a href="/finder" data-route="finder">Investment Finder</a>
+        <a href="/funds" data-route="funds">Select 50</a>
+      </div>
+      <div>
+        <h4>About GG-delity &amp; support</h4>
+        <a href="/help" data-route="help">Help &amp; support</a>
+        <a href="/help" data-route="help">Contact us</a>
+        <a href="#" data-track-nav="footer-forms" data-download="doing-business-with-gg-delity.pdf">Forms &amp; documents</a>
+        <a href="/insights" data-route="insights">Markets &amp; insights</a>
+      </div>
+      <div class="footer-cta">
+        <h4>Be invested</h4>
+        <p>A demo experience built to showcase the Amplitude Unified SDK.</p>
+        <a class="btn btn-green" href="/open" data-route="open">Open an account</a>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <div class="container">
+        <p>This is a non-commercial demo mockup ("GG-delity") created to demonstrate Amplitude analytics instrumentation. Not affiliated with Fidelity International. &copy; Demo 2026.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ LIVE AMPLITUDE EVENT CONSOLE ============ -->
+  <div id="ampConsole" class="amp-console collapsed">
+    <div class="amp-console-head">
+      <div class="amp-console-title">
+        <span class="amp-dot"></span>
+        <strong>Amplitude Event Console</strong>
+        <span class="amp-count" id="ampCount">0</span>
+      </div>
+      <div class="amp-console-actions">
+        <button id="ampClear" title="Clear">Clear</button>
+        <button id="ampToggle" title="Expand / collapse">&#9650;</button>
+      </div>
+    </div>
+    <div class="amp-console-body" id="ampFeed">
+      <div class="amp-empty">Waiting for events… interact with the page to see them stream in live.</div>
+    </div>
+    <div class="amp-console-foot">
+      Streaming every event before it's sent to Amplitude · autocapture + custom
+    </div>
+  </div>
+
+  <!-- Floating chat bubble (Freya) -->
+  <button class="freya-bubble" id="freyaBubble" aria-label="Ask Greya">Ask&nbsp;Greya</button>
+
+  <script src="app.js"></script>
+</body>
+</html>

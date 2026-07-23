@@ -1,0 +1,14 @@
+{
+  "as_of": "2026-07-23",
+  "currency": "GBP",
+  "funds": [
+    { "name": "GG Global Equity Index Fund", "isin": "GB00B0001A1", "return_1yr": 12.4, "risk": "Medium", "ocf": 0.12 },
+    { "name": "GG UK Select Growth", "isin": "GB00B0002B2", "return_1yr": 8.9, "risk": "Medium", "ocf": 0.35 },
+    { "name": "GG Sustainable World", "isin": "GB00B0003C3", "return_1yr": 15.1, "risk": "High", "ocf": 0.28 },
+    { "name": "GG Corporate Bond", "isin": "GB00B0004D4", "return_1yr": 3.2, "risk": "Low", "ocf": 0.20 },
+    { "name": "GG Technology Leaders", "isin": "GB00B0005E5", "return_1yr": 21.7, "risk": "High", "ocf": 0.45 },
+    { "name": "GG Cash & Short-Term", "isin": "GB00B0006F6", "return_1yr": 4.6, "risk": "Low", "ocf": 0.08 },
+    { "name": "GG Emerging Markets", "isin": "GB00B0007G7", "return_1yr": -2.3, "risk": "High", "ocf": 0.40 },
+    { "name": "GG Balanced Multi-Asset", "isin": "GB00B0008H8", "return_1yr": 6.8, "risk": "Medium", "ocf": 0.22 }
+  ]
+}
